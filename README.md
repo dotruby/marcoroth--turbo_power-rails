@@ -108,9 +108,23 @@ import 'controllers'
 * `turbo_stream.set_style(targets, name, value, **attributes)`
 * `turbo_stream.set_styles(targets, styles, **attributes)`
 * `turbo_stream.set_value(targets, value, **attributes)`
-* `turbo_stream.toggle_css_class(targets, classes, **attributes)`
+* `turbo_stream.toggle_css_class(targets, classes, force = nil, **attributes)`
 * `turbo_stream.replace_css_class(targets, from, to, **attributes)`
 
+#### `force` parameter for `toggle_css_class`
+
+You can now pass a `force` argument to explicitly add or remove a class, similar to JavaScript's [`DOMTokenList.toggle()`](https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList/toggle#force):
+
+```ruby
+turbo_stream.toggle_css_class("#my-element", "active", true)
+# Adds the class "active" to #my-element
+
+turbo_stream.toggle_css_class("#my-element", "active", false)
+# Removes the class "active" from #my-element
+
+turbo_stream.toggle_css_class("#my-element", "active")
+# Toggles the class "active" on #my-element
+```
 
 ### Event Actions
 

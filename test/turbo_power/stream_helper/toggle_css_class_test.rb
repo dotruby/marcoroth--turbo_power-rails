@@ -58,6 +58,16 @@ module TurboPower
 
         assert_dom_equal stream, turbo_stream.toggle_css_class("#element", classes: ["container", "text-center"])
       end
+
+      test "toggle_css_class with force true" do
+        stream = %(<turbo-stream targets="#element" action="toggle_css_class" classes="container" force="true"><template></template></turbo-stream>)
+        assert_dom_equal stream, turbo_stream.toggle_css_class("#element", "container", true)
+      end
+
+      test "toggle_css_class with force false" do
+        stream = %(<turbo-stream targets="#element" action="toggle_css_class" classes="container" force="false"><template></template></turbo-stream>)
+        assert_dom_equal stream, turbo_stream.toggle_css_class("#element", "container", false)
+      end
     end
   end
 end

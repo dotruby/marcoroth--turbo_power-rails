@@ -106,11 +106,15 @@ module TurboPower
       custom_action_all :set_value, targets: targets, attributes: attributes.reverse_merge(value: value)
     end
 
-    def toggle_css_class(targets = nil, classes = "", **attributes)
+    def toggle_css_class(targets = nil, classes = "", force = nil, **attributes)
       classes = attributes[:classes] || classes
       classes = classes.join(" ") if classes.is_a?(Array)
+      force = attributes[:force] || force
 
-      custom_action_all :toggle_css_class, targets: targets, attributes: attributes.merge(classes: classes)
+      action_attributes = attributes.merge(classes: classes)
+      action_attributes[:force] = force unless force.nil?
+
+      custom_action_all :toggle_css_class, targets: targets, attributes: action_attributes
     end
 
     def toggle_attribute(targets = nil, attribute = "", force = "false", **attributes)
